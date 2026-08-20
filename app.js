@@ -5,10 +5,11 @@
 // Pista: usa document.getElementById('id-del-elemento')
 
 // TODO: Selecciona el botón usando su id ('fetch-btn') y asígnalo a una variable const
+const button = document.getElementById("fetch-btn")
 
 
 // TODO: Selecciona el párrafo del texto ('quote-text') y asígnalo a una variable const
-
+const text = document.getElementById('quote-text')
 
 
 
@@ -20,30 +21,38 @@ const obtenerConsejo = async () => {
     try {
         // Deshabilitamos el botón mientras carga para evitar múltiples clics
         // TODO: (opcional pero recomendado) deshabilitar el botón
+        button.disabled = true
         // Mostramos un texto de carga
         //TODO: (opcional) puedes cambiar el texto del párrafo a mientras se carga
+        text.textContent = "Loading advice..."
 
         // 2.1 Utiliza 'fetch' para llamar a la API. Recuerda usar 'await' ya que fetch devuelve una promesa.
         // TODO: const respuesta = ...
+        const response = await fetch('https://api.adviceslip.com/advice');
         
         // 2.2 Convierte la respuesta a formato JSON. También requiere 'await' ya que es una promesa.
         // TODO: const data = ...
+        const data = await response.json()
         
         // 2.3 Extrae el consejo. (La API devuelve el texto dentro de data.slip.advice)
         // TODO: const consejo = ...
+        const advice = data.slip.advice
 
         // 2.4 Muestra el consejo en el HTML usando Template Literals (``)
         // TODO: textoConsejo.textContent = ...
+        text.textContent = `"${advice}"`
         
     } catch (error) {
         // Qué pasa si hay un error (ej. el usuario se queda sin internet)
         // TODO: console.error...
+        console.error(`Error fetching advice "${error}"`)
         // TODO: text.textcontent = ...
+        text.textContent = "Text was an error loading the advice. Please try again"
     } finally {
         // El bloque finally se ejecuta SIEMPRE, haya error o no.
         // Aquí volvemos a habilitar el botón para que puedan pedir otro consejo.
         // TODO: boton.disabled ...
-
+        button.disabled = false
     }
 };
 
@@ -51,3 +60,4 @@ const obtenerConsejo = async () => {
 // Utilizamos addEventListener para escuchar el evento de 'clic' en el botón
 
 // TODO: boton.addEventListener...
+button.addEventListener("click",obtenerConsejo)
